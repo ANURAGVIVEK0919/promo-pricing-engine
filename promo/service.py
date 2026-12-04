@@ -63,13 +63,16 @@ class PromoService:
         rs = self._cache.get(version)
         if rs is not None:
             return rs
-        row = self.store.get_rule_set(version)
-        if row is None:
-            raise ServiceError(404, "RULESET_NOT_FOUND", f"rule set v{version} does not exist")
-        rs = compile_rules(RuleSetIn.model_validate({"rules": row["rules"]}), version)
-        with self._lock:
+        with self._lock:  # single-flight: a new version is compiled once, not once per waiting request
+            rs = self._cache.get(version)
+            if rs is not None:
+                return rs
+            row = self.store.get_rule_set(version)
+            if row is None:
+                raise ServiceError(404, "RULESET_NOT_FOUND", f"rule set v{version} does not exist")
+            rs = compile_rules(RuleSetIn.model_validate({"rules": row["rules"]}), version)
             self._cache[version] = rs
-        return rs
+            return rs
 
     def publish(self, rule_set: RuleSetIn) -> dict:
         rules_json = [r.model_dump(mode="json") for r in rule_set.rules]

@@ -72,6 +72,19 @@ def test_quotes_during_concurrent_publishes_never_mix_versions(svc):
         assert svc.replay(q["quote_id"])["match"] is True
 
 
+def test_a_new_version_is_compiled_once_even_when_many_requests_arrive_together(svc, store, monkeypatch):
+    import promo.service as service_mod
+    v = svc.publish(rs(OFFER))["version"]
+    other_replica = service_mod.PromoService(store)  # cold cache, like a replica that did not publish
+    calls = []
+    real = service_mod.compile_rules
+    monkeypatch.setattr(service_mod, "compile_rules", lambda *a, **k: calls.append(1) or real(*a, **k))
+    with ThreadPoolExecutor(30) as ex:
+        sets = list(ex.map(lambda _: other_replica.compiled(v), range(30)))
+    assert len(calls) == 1
+    assert all(s is sets[0] for s in sets)
+
+
 # --------------------------------------------------------------------------- redemption
 def test_two_branches_same_second_exactly_one_redeems_other_repriced(svc):
     svc.publish(rs(OFFER))
