@@ -1,0 +1,55 @@
+# docker compose up --build         -> db + 2 app replicas + load balancer on http://localhost:8080
+# docker compose --profile harness run --rm harness   -> run the live invariant harness against it
+x-app: &app
+  build: .
+  environment:
+    DATABASE_URL: postgresql://promo:promo@db:5432/promo
+    ADMIN_TOKEN: ${ADMIN_TOKEN:-dev-admin-token}
+    HOLD_SECONDS: "900"
+    POOL_MAX: "20"
+  depends_on:
+    db:
+      condition: service_healthy
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: promo
+      POSTGRES_PASSWORD: promo
+      POSTGRES_DB: promo
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U promo -d promo"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  app1:
+    <<: *app
+  app2:
+    <<: *app
+
+  lb:
+    image: nginx:1.27-alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      app1: { condition: service_healthy }
+      app2: { condition: service_healthy }
+
+  harness:
+    profiles: ["harness"]
+    build: .
+    command: ["python", "-m", "harness.run_harness", "--bases", "http://app1:8000,http://app2:8000"]
+    environment:
+      ADMIN_TOKEN: ${ADMIN_TOKEN:-dev-admin-token}
+    depends_on:
+      app1: { condition: service_healthy }
+      app2: { condition: service_healthy }
+
+volumes:
+  pgdata:
