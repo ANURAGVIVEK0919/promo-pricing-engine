@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Build and start the stack exactly as shipped
         run: docker compose up --build -d --wait
-      - name: Live invariant harness against both replicas (load check skipped: runner is a shared 2-4 vCPU box)
+      - name: Live invariant harness against both replicas (load check skipped, the runner is a small shared box)
         run: docker compose --profile harness run --rm harness python -m harness.run_harness --bases http://app1:8000,http://app2:8000 --skip-load
       - name: Logs on failure
         if: failure()
