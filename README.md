@@ -17,7 +17,22 @@ Run the live harness (golden pack, determinism, mid-load publish, 200 concurrent
 docker compose --profile harness run --rm harness
 ```
 
-**Docker status.** CI (`.github/workflows/ci.yml`) runs the test suite on Linux, then builds the stack with `docker compose up --build`, starts both replicas and runs the live invariant checks (the 200 req/s latency check is skipped there because a shared CI runner is too small and noisy to measure it). I also ran the stack in a 2-vCPU GitHub Codespace: all containers healthy and checks 1-5 passed. Codespaces' container network could not reach pypi.org (a bare `python:3.12-slim` container failed the TLS handshake, independent of this project), so there I built the image from pre-downloaded wheels instead of `pip install` from the internet; on a normal network `docker compose up --build` needs nothing else.
+Needs Docker with Compose v2 and internet access (to pull `postgres:16-alpine`, `nginx:1.27-alpine`, `python:3.12-slim` and the pinned Python packages). First build takes about a minute. When it is up, `docker compose ps` shows `db`, `app1`, `app2` healthy and `lb` running.
+
+**Docker status (what was actually verified).**
+- **CI** (`.github/workflows/ci.yml`, runs on every push) runs the 80 tests on Linux, then does `docker compose up --build` exactly as shipped, waits for every service to be healthy, and runs the live harness against both replicas: 12/12 invariant checks pass. The 200 req/s latency check is skipped in CI because a shared runner is too small and noisy to measure it.
+- **GitHub Codespaces (2 vCPU):** all containers healthy and checks 1-5 passed. Container networking in that environment could not reach pypi.org (a bare `python:3.12-slim` container fails the TLS handshake, independent of this project), so there I built the image from pre-downloaded wheels instead of `pip install` over the internet. Nothing in the repo changed for this.
+- **Not tested:** Docker Desktop on Windows/macOS (no Docker on my development machine). Everything is plain Linux-container Compose with no host-specific paths.
+
+### Troubleshooting
+
+| Symptom | Fix |
+|---|---|
+| `port is already allocated` on 8080 | Something else uses 8080. Stop it, or change `"8080:80"` in `docker-compose.yml`. |
+| Build fails at `pip install` with read timeouts or `SSL: UNEXPECTED_EOF` | The container cannot reach PyPI (seen in Codespaces). Build on a normal network, or pre-download wheels for Python 3.12 (`pip download -r requirements.txt -d wheels --python-version 3.12 --only-binary=:all: --platform manylinux2014_x86_64`) and install from them with `--no-index --find-links`. |
+| Stale data from an earlier run | `docker compose down -v` removes the containers and the Postgres volume. |
+| Load check fails (`p95 under 50 ms`) but checks 1-5 pass | The machine has too little free CPU for 200 req/s (see Measured results). Rerun on an idle machine, or lower the rate: `docker compose --profile harness run --rm harness python -m harness.run_harness --bases http://app1:8000,http://app2:8000 --rps 100`. `--skip-load` skips it. |
+| Bind error on 8001/8002 with `harness.run_local` | Leftover servers from an earlier run; stop them and retry. |
 
 ### Without Docker (development)
 
@@ -63,6 +78,9 @@ Rule types: `percent_off`, `fixed_off`, `buy_x_get_y`, `bundle`, `spend_threshol
 | `promo/store.py`, `service.py`, `app.py` | SQL, use-cases, HTTP |
 | `tests/` | unit, property (vs brute-force oracle), concurrency (real Postgres), API |
 | `harness/` | **separate from app code**: data generators, oracle, greedy baseline, 40-cart golden pack, live invariant checker + load script |
+| `docker-compose.yml`, `Dockerfile`, `nginx.conf` | Postgres, two app replicas, round-robin load balancer, optional harness container |
+| `.github/workflows/ci.yml` | tests on Linux + compose build and live invariant harness |
+| `docs/DESIGN.md` | design document |
 
 ## Measured results
 
