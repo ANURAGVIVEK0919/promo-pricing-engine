@@ -180,6 +180,7 @@ def check_load(cl: Cluster, rps: int, seconds: int, size: int) -> None:
     rng = random.Random(11)
     carts = [gen_cart(rng, 30, customer=f"c{rng.randint(1, 2000)}", size=size) for _ in range(rps * seconds)]
     lat: list[float] = []
+    srv_lat: list[float] = []
     exhaustive = [0, 0]
     errors = [0]
     lock = threading.Lock()
@@ -191,11 +192,13 @@ def check_load(cl: Cluster, rps: int, seconds: int, size: int) -> None:
             ms = (time.perf_counter() - t) * 1000
             ok = r.status_code == 201
             body = r.json() if ok else {}
+            srv = float(r.headers.get("x-server-time-ms", "nan"))
         except Exception:
-            ms, ok, body = 0, False, {}
+            ms, ok, body, srv = 0, False, {}, float("nan")
         with lock:
             if ok:
                 lat.append(ms)
+                srv_lat.append(srv)
                 exhaustive[0] += body["trace"]["search"]["exhaustive"]
                 exhaustive[1] += 1
             else:
@@ -213,6 +216,13 @@ def check_load(cl: Cluster, rps: int, seconds: int, size: int) -> None:
     took = time.perf_counter() - start
     print(f"     ruleset v{v}: {len(lat)} ok, {errors[0]} errors, {len(lat)/took:.0f} req/s achieved")
     print(f"     latency ms  p50={p(.5):.1f}  p95={p(.95):.1f}  p99={p(.99):.1f}  max={lat[-1]:.1f}  mean={statistics.mean(lat):.1f}")
+    srv = sorted(x for x in srv_lat if x == x)
+    if srv:
+        sp = lambda q: srv[min(len(srv) - 1, int(len(srv) * q))]  # noqa: E731
+        print(f"     server-side ms (inside the app)  p50={sp(.5):.1f}  p95={sp(.95):.1f}  p99={sp(.99):.1f}  max={srv[-1]:.1f}")
+    print(f"     offered {rps} req/s, achieved {len(lat) / took:.0f} req/s"
+          + ("  <- the load generator itself could not keep up; client-side latency includes its own queueing"
+             if len(lat) / took < 0.9 * rps else ""))
     print(f"     searches proven optimal: {exhaustive[0]}/{exhaustive[1]}")
     check("load run had no errors", errors[0] == 0, f"{errors[0]} errors")
     check(f"p95 under 50 ms (p95={p(.95):.1f} ms)", p(.95) < 50)

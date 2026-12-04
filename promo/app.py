@@ -2,6 +2,7 @@
 
 import hmac
 import os
+import time
 from contextlib import asynccontextmanager
 from typing import Annotated, Optional
 
@@ -33,6 +34,13 @@ def create_app(service: Optional[PromoService] = None) -> FastAPI:
 
     app = FastAPI(title="Promotion & pricing engine", version="1.0", lifespan=lifespan)
     admin_token = os.environ.get("ADMIN_TOKEN", "dev-admin-token")
+
+    @app.middleware("http")
+    async def server_time(request: Request, call_next):
+        started = time.perf_counter()
+        response = await call_next(request)
+        response.headers["X-Server-Time-Ms"] = f"{(time.perf_counter() - started) * 1000:.2f}"
+        return response
 
     def svc(request: Request) -> PromoService:
         return request.app.state.service
