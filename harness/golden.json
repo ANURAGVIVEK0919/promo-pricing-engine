@@ -1,0 +1,3178 @@
+[
+ {
+  "name": "greedy_wrong_00",
+  "rules": [
+   {
+    "id": "g00_X",
+    "type": "buy_x_get_y",
+    "buy": {
+     "target": {
+      "sku": "g00_shirt"
+     },
+     "qty": 2
+    },
+    "get": {
+     "target": {
+      "sku": "g00_cap"
+     },
+     "qty": 1,
+     "percent_off": 100
+    },
+    "branches": [
+     "g00"
+    ]
+   },
+   {
+    "id": "g00_Y",
+    "type": "percent_off",
+    "target": {
+     "sku": "g00_shirt"
+    },
+    "percent": 35,
+    "branches": [
+     "g00"
+    ]
+   }
+  ],
+  "cart": {
+   "branch_id": "g00",
+   "lines": [
+    {
+     "sku": "g00_shirt",
+     "category": "g00_tops",
+     "unit_price": 1500,
+     "qty": 2,
+     "line_id": "g00_shirt"
+    },
+    {
+     "sku": "g00_cap",
+     "category": "g00_hats",
+     "unit_price": 900,
+     "qty": 1,
+     "line_id": "g00_cap"
+    }
+   ]
+  },
+  "expected_total": 2850,
+  "greedy_total": 3000
+ },
+ {
+  "name": "greedy_wrong_01",
+  "rules": [
+   {
+    "id": "g01_X",
+    "type": "buy_x_get_y",
+    "buy": {
+     "target": {
+      "sku": "g01_shirt"
+     },
+     "qty": 2
+    },
+    "get": {
+     "target": {
+      "sku": "g01_cap"
+     },
+     "qty": 1,
+     "percent_off": 100
+    },
+    "branches": [
+     "g01"
+    ]
+   },
+   {
+    "id": "g01_Y",
+    "type": "percent_off",
+    "target": {
+     "sku": "g01_shirt"
+    },
+    "percent": 40,
+    "branches": [
+     "g01"
+    ]
+   }
+  ],
+  "cart": {
+   "branch_id": "g01",
+   "lines": [
+    {
+     "sku": "g01_shirt",
+     "category": "g01_tops",
+     "unit_price": 2000,
+     "qty": 2,
+     "line_id": "g01_shirt"
+    },
+    {
+     "sku": "g01_cap",
+     "category": "g01_hats",
+     "unit_price": 1200,
+     "qty": 2,
+     "line_id": "g01_cap"
+    }
+   ]
+  },
+  "expected_total": 4800,
+  "greedy_total": 5200
+ },
+ {
+  "name": "greedy_wrong_02",
+  "rules": [
+   {
+    "id": "g02_X",
+    "type": "buy_x_get_y",
+    "buy": {
+     "target": {
+      "sku": "g02_shirt"
+     },
+     "qty": 2
+    },
+    "get": {
+     "target": {
+      "sku": "g02_cap"
+     },
+     "qty": 1,
+     "percent_off": 100
+    },
+    "branches": [
+     "g02"
+    ]
+   },
+   {
+    "id": "g02_Y",
+    "type": "percent_off",
+    "target": {
+     "sku": "g02_shirt"
+    },
+    "percent": 45,
+    "branches": [
+     "g02"
+    ]
+   }
+  ],
+  "cart": {
+   "branch_id": "g02",
+   "lines": [
+    {
+     "sku": "g02_shirt",
+     "category": "g02_tops",
+     "unit_price": 2500,
+     "qty": 2,
+     "line_id": "g02_shirt"
+    },
+    {
+     "sku": "g02_cap",
+     "category": "g02_hats",
+     "unit_price": 1500,
+     "qty": 1,
+     "line_id": "g02_cap"
+    }
+   ]
+  },
+  "expected_total": 4250,
+  "greedy_total": 5000
+ },
+ {
+  "name": "greedy_wrong_03",
+  "rules": [
+   {
+    "id": "g03_X",
+    "type": "buy_x_get_y",
+    "buy": {
+     "target": {
+      "sku": "g03_shirt"
+     },
+     "qty": 2
+    },
+    "get": {
+     "target": {
+      "sku": "g03_cap"
+     },
+     "qty": 1,
+     "percent_off": 100
+    },
+    "branches": [
+     "g03"
+    ]
+   },
+   {
+    "id": "g03_Y",
+    "type": "percent_off",
+    "target": {
+     "sku": "g03_shirt"
+    },
+    "percent": 50,
+    "branches": [
+     "g03"
+    ]
+   }
+  ],
+  "cart": {
+   "branch_id": "g03",
+   "lines": [
+    {
+     "sku": "g03_shirt",
+     "category": "g03_tops",
+     "unit_price": 3000,
+     "qty": 2,
+     "line_id": "g03_shirt"
+    },
+    {
+     "sku": "g03_cap",
+     "category": "g03_hats",
+     "unit_price": 1800,
+     "qty": 2,
+     "line_id": "g03_cap"
+    }
+   ]
+  },
+  "expected_total": 6600,
+  "greedy_total": 7800
+ },
+ {
+  "name": "greedy_wrong_04",
+  "rules": [
+   {
+    "id": "g04_X",
+    "type": "buy_x_get_y",
+    "buy": {
+     "target": {
+      "sku": "g04_shirt"
+     },
+     "qty": 2
+    },
+    "get": {
+     "target": {
+      "sku": "g04_cap"
+     },
+     "qty": 1,
+     "percent_off": 100
+    },
+    "branches": [
+     "g04"
+    ]
+   },
+   {
+    "id": "g04_Y",
+    "type": "percent_off",
+    "target": {
+     "sku": "g04_shirt"
+    },
+    "percent": 35,
+    "branches": [
+     "g04"
+    ]
+   }
+  ],
+  "cart": {
+   "branch_id": "g04",
+   "lines": [
+    {
+     "sku": "g04_shirt",
+     "category": "g04_tops",
+     "unit_price": 1500,
+     "qty": 2,
+     "line_id": "g04_shirt"
+    },
+    {
+     "sku": "g04_cap",
+     "category": "g04_hats",
+     "unit_price": 900,
+     "qty": 1,
+     "line_id": "g04_cap"
+    }
+   ]
+  },
+  "expected_total": 2850,
+  "greedy_total": 3000
+ },
+ {
+  "name": "greedy_wrong_05",
+  "rules": [
+   {
+    "id": "g05_X",
+    "type": "buy_x_get_y",
+    "buy": {
+     "target": {
+      "sku": "g05_shirt"
+     },
+     "qty": 2
+    },
+    "get": {
+     "target": {
+      "sku": "g05_cap"
+     },
+     "qty": 1,
+     "percent_off": 100
+    },
+    "branches": [
+     "g05"
+    ]
+   },
+   {
+    "id": "g05_Y",
+    "type": "percent_off",
+    "target": {
+     "sku": "g05_shirt"
+    },
+    "percent": 40,
+    "branches": [
+     "g05"
+    ]
+   }
+  ],
+  "cart": {
+   "branch_id": "g05",
+   "lines": [
+    {
+     "sku": "g05_shirt",
+     "category": "g05_tops",
+     "unit_price": 2000,
+     "qty": 2,
+     "line_id": "g05_shirt"
+    },
+    {
+     "sku": "g05_cap",
+     "category": "g05_hats",
+     "unit_price": 1200,
+     "qty": 2,
+     "line_id": "g05_cap"
+    }
+   ]
+  },
+  "expected_total": 4800,
+  "greedy_total": 5200
+ },
+ {
+  "name": "greedy_wrong_06",
+  "rules": [
+   {
+    "id": "g06_X",
+    "type": "buy_x_get_y",
+    "buy": {
+     "target": {
+      "sku": "g06_shirt"
+     },
+     "qty": 2
+    },
+    "get": {
+     "target": {
+      "sku": "g06_cap"
+     },
+     "qty": 1,
+     "percent_off": 100
+    },
+    "branches": [
+     "g06"
+    ]
+   },
+   {
+    "id": "g06_Y",
+    "type": "percent_off",
+    "target": {
+     "sku": "g06_shirt"
+    },
+    "percent": 45,
+    "branches": [
+     "g06"
+    ]
+   }
+  ],
+  "cart": {
+   "branch_id": "g06",
+   "lines": [
+    {
+     "sku": "g06_shirt",
+     "category": "g06_tops",
+     "unit_price": 2500,
+     "qty": 2,
+     "line_id": "g06_shirt"
+    },
+    {
+     "sku": "g06_cap",
+     "category": "g06_hats",
+     "unit_price": 1500,
+     "qty": 1,
+     "line_id": "g06_cap"
+    }
+   ]
+  },
+  "expected_total": 4250,
+  "greedy_total": 5000
+ },
+ {
+  "name": "greedy_wrong_07",
+  "rules": [
+   {
+    "id": "g07_X",
+    "type": "buy_x_get_y",
+    "buy": {
+     "target": {
+      "sku": "g07_shirt"
+     },
+     "qty": 2
+    },
+    "get": {
+     "target": {
+      "sku": "g07_cap"
+     },
+     "qty": 1,
+     "percent_off": 100
+    },
+    "branches": [
+     "g07"
+    ]
+   },
+   {
+    "id": "g07_Y",
+    "type": "percent_off",
+    "target": {
+     "sku": "g07_shirt"
+    },
+    "percent": 50,
+    "branches": [
+     "g07"
+    ]
+   }
+  ],
+  "cart": {
+   "branch_id": "g07",
+   "lines": [
+    {
+     "sku": "g07_shirt",
+     "category": "g07_tops",
+     "unit_price": 3000,
+     "qty": 2,
+     "line_id": "g07_shirt"
+    },
+    {
+     "sku": "g07_cap",
+     "category": "g07_hats",
+     "unit_price": 1800,
+     "qty": 2,
+     "line_id": "g07_cap"
+    }
+   ]
+  },
+  "expected_total": 6600,
+  "greedy_total": 7800
+ },
+ {
+  "name": "mixed_08",
+  "rules": [
+   {
+    "id": "g08_r0",
+    "priority": 2,
+    "type": "bundle",
+    "price": 2500,
+    "items": [
+     {
+      "target": {
+       "sku": "g08_a"
+      },
+      "qty": 1
+     },
+     {
+      "target": {
+       "sku": "g08_b"
+      },
+      "qty": 1
+     }
+    ],
+    "branches": [
+     "g08"
+    ]
+   },
+   {
+    "id": "g08_r1",
+    "priority": 0,
+    "exclusivity_group": "g08_grp",
+    "type": "spend_threshold",
+    "min_spend": 5000,
+    "discount": {
+     "percent": 10
+    },
+    "branches": [
+     "g08"
+    ]
+   },
+   {
+    "id": "g08_r2",
+    "priority": 1,
+    "exclusivity_group": "g08_grp",
+    "type": "buy_x_get_y",
+    "buy": {
+     "target": {
+      "sku": "g08_c"
+     },
+     "qty": 2
+    },
+    "get": {
+     "target": {
+      "sku": "g08_b"
+     },
+     "qty": 1,
+     "percent_off": 50
+    },
+    "branches": [
+     "g08"
+    ]
+   }
+  ],
+  "cart": {
+   "branch_id": "g08",
+   "lines": [
+    {
+     "sku": "g08_a",
+     "category": "g08_x",
+     "unit_price": 1500,
+     "qty": 1,
+     "line_id": "g08_a"
+    },
+    {
+     "sku": "g08_b",
+     "category": "g08_x",
+     "unit_price": 500,
+     "qty": 3,
+     "line_id": "g08_b"
+    }
+   ]
+  },
+  "expected_total": 3000,
+  "greedy_total": 3000
+ },
+ {
+  "name": "mixed_09",
+  "rules": [
+   {
+    "id": "g09_r0",
+    "priority": 1,
+    "exclusivity_group": "g09_grp",
+    "type": "bundle",
+    "price": 2500,
+    "items": [
+     {
+      "target": {
+       "sku": "g09_c"
+      },
+      "qty": 1
+     },
+     {
+      "target": {
+       "sku": "g09_b"
+      },
+      "qty": 1
+     }
+    ],
+    "branches": [
+     "g09"
+    ]
+   },
+   {
+    "id": "g09_r1",
+    "priority": 0,
+    "type": "spend_threshold",
+    "min_spend": 1000,
+    "discount": {
+     "amount": 300
+    },
+    "branches": [
+     "g09"
+    ]
+   },
+   {
+    "id": "g09_r2",
+    "priority": 1,
+    "type": "bundle",
+    "price": 2500,
+    "items": [
+     {
+      "target": {
+       "sku": "g09_b"
+      },
+      "qty": 1
+     },
+     {
+      "target": {
+       "sku": "g09_a"
+      },
+      "qty": 1
+     }
+    ],
+    "branches": [
+     "g09"
+    ]
+   }
+  ],
+  "cart": {
+   "branch_id": "g09",
+   "lines": [
+    {
+     "sku": "g09_a",
+     "category": "g09_x",
+     "unit_price": 2500,
+     "qty": 2,
+     "line_id": "g09_a"
+    },
+    {
+     "sku": "g09_b",
+     "category": "g09_x",
+     "unit_price": 1000,
+     "qty": 1,
+     "line_id": "g09_b"
+    }
+   ]
+  },
+  "expected_total": 4700,
+  "greedy_total": 4700
+ },
+ {
+  "name": "mixed_10",
+  "rules": [
+   {
+    "id": "g10_r0",
+    "priority": 2,
+    "type": "spend_threshold",
+    "min_spend": 3000,
+    "discount": {
+     "percent": 10
+    },
+    "branches": [
+     "g10"
+    ]
+   },
+   {
+    "id": "g10_r1",
+    "priority": 0,
+    "exclusivity_group": "g10_grp",
+    "type": "bundle",
+    "price": 2500,
+    "items": [
+     {
+      "target": {
+       "sku": "g10_c"
+      },
+      "qty": 1
+     },
+     {
+      "target": {
+       "sku": "g10_a"
+      },
+      "qty": 1
+     }
+    ],
+    "branches": [
+     "g10"
+    ]
+   },
+   {
+    "id": "g10_r2",
+    "priority": 0,
+    "type": "spend_threshold",
+    "min_spend": 5000,
+    "discount": {
+     "percent": 10
+    },
+    "branches": [
+     "g10"
+    ]
+   },
+   {
+    "id": "g10_r3",
+    "priority": 1,
+    "exclusivity_group": "g10_grp",
+    "type": "buy_x_get_y",
+    "buy": {
+     "target": {
+      "sku": "g10_a"
+     },
+     "qty": 1
+    },
+    "get": {
+     "target": {
+      "sku": "g10_c"
+     },
+     "qty": 1,
+     "percent_off": 100
+    },
+    "branches": [
+     "g10"
+    ]
+   }
+  ],
+  "cart": {
+   "branch_id": "g10",
+   "lines": [
+    {
+     "sku": "g10_a",
+     "category": "g10_x",
+     "unit_price": 1000,
+     "qty": 3,
+     "line_id": "g10_a"
+    },
+    {
+     "sku": "g10_b",
+     "category": "g10_x",
+     "unit_price": 500,
+     "qty": 1,
+     "line_id": "g10_b"
+    }
+   ]
+  },
+  "expected_total": 3150,
+  "greedy_total": 3150
+ },
+ {
+  "name": "mixed_11",
+  "rules": [
+   {
+    "id": "g11_r0",
+    "priority": 1,
+    "exclusivity_group": "g11_grp",
+    "type": "bundle",
+    "price": 2500,
+    "items": [
+     {
+      "target": {
+       "sku": "g11_a"
+      },
+      "qty": 1
+     },
+     {
+      "target": {
+       "sku": "g11_c"
+      },
+      "qty": 1
+     }
+    ],
+    "branches": [
+     "g11"
+    ]
+   },
+   {
+    "id": "g11_r1",
+    "priority": 2,
+    "type": "bundle",
+    "price": 3500,
+    "items": [
+     {
+      "target": {
+       "sku": "g11_c"
+      },
+      "qty": 1
+     },
+     {
+      "target": {
+       "sku": "g11_a"
+      },
+      "qty": 1
+     }
+    ],
+    "branches": [
+     "g11"
+    ]
+   }
+  ],
+  "cart": {
+   "branch_id": "g11",
+   "lines": [
+    {
+     "sku": "g11_a",
+     "category": "g11_x",
+     "unit_price": 2000,
+     "qty": 2,
+     "line_id": "g11_a"
+    },
+    {
+     "sku": "g11_b",
+     "category": "g11_x",
+     "unit_price": 2000,
+     "qty": 2,
+     "line_id": "g11_b"
+    },
+    {
+     "sku": "g11_c",
+     "category": "g11_y",
+     "unit_price": 1500,
+     "qty": 2,
+     "line_id": "g11_c"
+    }
+   ]
+  },
+  "expected_total": 9000,
+  "greedy_total": 9000
+ },
+ {
+  "name": "mixed_12",
+  "rules": [
+   {
+    "id": "g12_r0",
+    "priority": 0,
+    "exclusivity_group": "g12_grp",
+    "type": "percent_off",
+    "target": {
+     "sku": "g12_b"
+    },
+    "percent": 20,
+    "branches": [
+     "g12"
+    ]
+   },
+   {
+    "id": "g12_r1",
+    "priority": 1,
+    "type": "buy_x_get_y",
+    "buy": {
+     "target": {
+      "sku": "g12_a"
+     },
+     "qty": 2
+    },
+    "get": {
+     "target": {
+      "sku": "g12_c"
+     },
+     "qty": 1,
+     "percent_off": 100
+    },
+    "branches": [
+     "g12"
+    ]
+   }
+  ],
+  "cart": {
+   "branch_id": "g12",
+   "lines": [
+    {
+     "sku": "g12_a",
+     "category": "g12_x",
+     "unit_price": 1000,
+     "qty": 3,
+     "line_id": "g12_a"
+    },
+    {
+     "sku": "g12_b",
+     "category": "g12_x",
+     "unit_price": 2500,
+     "qty": 3,
+     "line_id": "g12_b"
+    }
+   ]
+  },
+  "expected_total": 9000,
+  "greedy_total": 9000
+ },
+ {
+  "name": "mixed_13",
+  "rules": [
+   {
+    "id": "g13_r0",
+    "priority": 2,
+    "exclusivity_group": "g13_grp",
+    "type": "percent_off",
+    "target": {
+     "sku": "g13_a"
+    },
+    "percent": 25,
+    "branches": [
+     "g13"
+    ]
+   },
+   {
+    "id": "g13_r1",
+    "priority": 0,
+    "exclusivity_group": "g13_grp",
+    "type": "fixed_off",
+    "target": {
+     "sku": "g13_b"
+    },
+    "amount": 100,
+    "branches": [
+     "g13"
+    ]
+   },
+   {
+    "id": "g13_r2",
+    "priority": 1,
+    "type": "buy_x_get_y",
+    "buy": {
+     "target": {
+      "sku": "g13_a"
+     },
+     "qty": 2
+    },
+    "get": {
+     "target": {
+      "sku": "g13_b"
+     },
+     "qty": 1,
+     "percent_off": 100
+    },
+    "branches": [
+     "g13"
+    ]
+   },
+   {
+    "id": "g13_r3",
+    "priority": 0,
+    "type": "buy_x_get_y",
+    "buy": {
+     "target": {
+      "sku": "g13_a"
+     },
+     "qty": 1
+    },
+    "get": {
+     "target": {
+      "sku": "g13_b"
+     },
+     "qty": 1,
+     "percent_off": 100
+    },
+    "branches": [
+     "g13"
+    ]
+   }
+  ],
+  "cart": {
+   "branch_id": "g13",
+   "lines": [
+    {
+     "sku": "g13_a",
+     "category": "g13_x",
+     "unit_price": 1000,
+     "qty": 1,
+     "line_id": "g13_a"
+    },
+    {
+     "sku": "g13_b",
+     "category": "g13_x",
+     "unit_price": 2000,
+     "qty": 3,
+     "line_id": "g13_b"
+    },
+    {
+     "sku": "g13_c",
+     "category": "g13_y",
+     "unit_price": 1500,
+     "qty": 1,
+     "line_id": "g13_c"
+    }
+   ]
+  },
+  "expected_total": 8200,
+  "greedy_total": 8250
+ },
+ {
+  "name": "mixed_14",
+  "rules": [
+   {
+    "id": "g14_r0",
+    "priority": 1,
+    "type": "percent_off",
+    "target": {
+     "sku": "g14_a"
+    },
+    "percent": 25,
+    "branches": [
+     "g14"
+    ]
+   },
+   {
+    "id": "g14_r1",
+    "priority": 1,
+    "type": "spend_threshold",
+    "min_spend": 5000,
+    "discount": {
+     "percent": 10
+    },
+    "branches": [
+     "g14"
+    ]
+   }
+  ],
+  "cart": {
+   "branch_id": "g14",
+   "lines": [
+    {
+     "sku": "g14_a",
+     "category": "g14_x",
+     "unit_price": 500,
+     "qty": 2,
+     "line_id": "g14_a"
+    },
+    {
+     "sku": "g14_b",
+     "category": "g14_x",
+     "unit_price": 500,
+     "qty": 3,
+     "line_id": "g14_b"
+    }
+   ]
+  },
+  "expected_total": 2250,
+  "greedy_total": 2250
+ },
+ {
+  "name": "mixed_15",
+  "rules": [
+   {
+    "id": "g15_r0",
+    "priority": 0,
+    "exclusivity_group": "g15_grp",
+    "type": "fixed_off",
+    "target": {
+     "sku": "g15_a"
+    },
+    "amount": 500,
+    "branches": [
+     "g15"
+    ]
+   },
+   {
+    "id": "g15_r1",
+    "priority": 1,
+    "exclusivity_group": "g15_grp",
+    "type": "buy_x_get_y",
+    "buy": {
+     "target": {
+      "sku": "g15_a"
+     },
+     "qty": 1
+    },
+    "get": {
+     "target": {
+      "sku": "g15_a"
+     },
+     "qty": 1,
+     "percent_off": 50
+    },
+    "branches": [
+     "g15"
+    ]
+   },
+   {
+    "id": "g15_r2",
+    "priority": 1,
+    "type": "spend_threshold",
+    "min_spend": 3000,
+    "discount": {
+     "percent": 10
+    },
+    "branches": [
+     "g15"
+    ]
+   }
+  ],
+  "cart": {
+   "branch_id": "g15",
+   "lines": [
+    {
+     "sku": "g15_a",
+     "category": "g15_x",
+     "unit_price": 1000,
+     "qty": 1,
+     "line_id": "g15_a"
+    },
+    {
+     "sku": "g15_b",
+     "category": "g15_x",
+     "unit_price": 800,
+     "qty": 2,
+     "line_id": "g15_b"
+    },
+    {
+     "sku": "g15_c",
+     "category": "g15_y",
+     "unit_price": 2000,
+     "qty": 3,
+     "line_id": "g15_c"
+    }
+   ]
+  },
+  "expected_total": 7290,
+  "greedy_total": 7290
+ },
+ {
+  "name": "mixed_16",
+  "rules": [
+   {
+    "id": "g16_r0",
+    "priority": 0,
+    "exclusivity_group": "g16_grp",
+    "type": "fixed_off",
+    "target": {
+     "sku": "g16_a"
+    },
+    "amount": 100,
+    "branches": [
+     "g16"
+    ]
+   },
+   {
+    "id": "g16_r1",
+    "priority": 2,
+    "exclusivity_group": "g16_grp",
+    "type": "bundle",
+    "price": 3500,
+    "items": [
+     {
+      "target": {
+       "sku": "g16_a"
+      },
+      "qty": 1
+     },
+     {
+      "target": {
+       "sku": "g16_b"
+      },
+      "qty": 1
+     }
+    ],
+    "branches": [
+     "g16"
+    ]
+   }
+  ],
+  "cart": {
+   "branch_id": "g16",
+   "lines": [
+    {
+     "sku": "g16_a",
+     "category": "g16_x",
+     "unit_price": 1000,
+     "qty": 1,
+     "line_id": "g16_a"
+    },
+    {
+     "sku": "g16_b",
+     "category": "g16_x",
+     "unit_price": 800,
+     "qty": 2,
+     "line_id": "g16_b"
+    }
+   ]
+  },
+  "expected_total": 2500,
+  "greedy_total": 2500
+ },
+ {
+  "name": "mixed_17",
+  "rules": [
+   {
+    "id": "g17_r0",
+    "priority": 1,
+    "type": "percent_off",
+    "target": {
+     "sku": "g17_a"
+    },
+    "percent": 40,
+    "branches": [
+     "g17"
+    ]
+   },
+   {
+    "id": "g17_r1",
+    "priority": 0,
+    "type": "bundle",
+    "price": 1500,
+    "items": [
+     {
+      "target": {
+       "sku": "g17_c"
+      },
+      "qty": 1
+     },
+     {
+      "target": {
+       "sku": "g17_b"
+      },
+      "qty": 1
+     }
+    ],
+    "branches": [
+     "g17"
+    ]
+   },
+   {
+    "id": "g17_r2",
+    "priority": 0,
+    "exclusivity_group": "g17_grp",
+    "type": "spend_threshold",
+    "min_spend": 5000,
+    "discount": {
+     "amount": 300
+    },
+    "branches": [
+     "g17"
+    ]
+   },
+   {
+    "id": "g17_r3",
+    "priority": 0,
+    "exclusivity_group": "g17_grp",
+    "type": "percent_off",
+    "target": {
+     "sku": "g17_c"
+    },
+    "percent": 50,
+    "branches": [
+     "g17"
+    ]
+   }
+  ],
+  "cart": {
+   "branch_id": "g17",
+   "lines": [
+    {
+     "sku": "g17_a",
+     "category": "g17_x",
+     "unit_price": 1500,
+     "qty": 1,
+     "line_id": "g17_a"
+    },
+    {
+     "sku": "g17_b",
+     "category": "g17_x",
+     "unit_price": 2000,
+     "qty": 3,
+     "line_id": "g17_b"
+    }
+   ]
+  },
+  "expected_total": 6600,
+  "greedy_total": 6600
+ },
+ {
+  "name": "mixed_18",
+  "rules": [
+   {
+    "id": "g18_r0",
+    "priority": 2,
+    "exclusivity_group": "g18_grp",
+    "type": "spend_threshold",
+    "min_spend": 3000,
+    "discount": {
+     "percent": 10
+    },
+    "branches": [
+     "g18"
+    ]
+   },
+   {
+    "id": "g18_r1",
+    "priority": 0,
+    "type": "bundle",
+    "price": 2500,
+    "items": [
+     {
+      "target": {
+       "sku": "g18_b"
+      },
+      "qty": 1
+     },
+     {
+      "target": {
+       "sku": "g18_c"
+      },
+      "qty": 1
+     }
+    ],
+    "branches": [
+     "g18"
+    ]
+   }
+  ],
+  "cart": {
+   "branch_id": "g18",
+   "lines": [
+    {
+     "sku": "g18_a",
+     "category": "g18_x",
+     "unit_price": 1500,
+     "qty": 1,
+     "line_id": "g18_a"
+    },
+    {
+     "sku": "g18_b",
+     "category": "g18_x",
+     "unit_price": 2500,
+     "qty": 1,
+     "line_id": "g18_b"
+    },
+    {
+     "sku": "g18_c",
+     "category": "g18_y",
+     "unit_price": 1500,
+     "qty": 3,
+     "line_id": "g18_c"
+    }
+   ]
+  },
+  "expected_total": 6300,
+  "greedy_total": 6300
+ },
+ {
+  "name": "mixed_19",
+  "rules": [
+   {
+    "id": "g19_r0",
+    "priority": 0,
+    "exclusivity_group": "g19_grp",
+    "type": "percent_off",
+    "target": {
+     "sku": "g19_a"
+    },
+    "percent": 50,
+    "branches": [
+     "g19"
+    ]
+   },
+   {
+    "id": "g19_r1",
+    "priority": 2,
+    "exclusivity_group": "g19_grp",
+    "type": "spend_threshold",
+    "min_spend": 3000,
+    "discount": {
+     "amount": 300
+    },
+    "branches": [
+     "g19"
+    ]
+   },
+   {
+    "id": "g19_r2",
+    "priority": 2,
+    "type": "fixed_off",
+    "target": {
+     "sku": "g19_c"
+    },
+    "amount": 500,
+    "branches": [
+     "g19"
+    ]
+   },
+   {
+    "id": "g19_r3",
+    "priority": 1,
+    "type": "fixed_off",
+    "target": {
+     "sku": "g19_c"
+    },
+    "amount": 100,
+    "branches": [
+     "g19"
+    ]
+   }
+  ],
+  "cart": {
+   "branch_id": "g19",
+   "lines": [
+    {
+     "sku": "g19_a",
+     "category": "g19_x",
+     "unit_price": 1000,
+     "qty": 1,
+     "line_id": "g19_a"
+    },
+    {
+     "sku": "g19_b",
+     "category": "g19_x",
+     "unit_price": 800,
+     "qty": 1,
+     "line_id": "g19_b"
+    },
+    {
+     "sku": "g19_c",
+     "category": "g19_y",
+     "unit_price": 2500,
+     "qty": 3,
+     "line_id": "g19_c"
+    }
+   ]
+  },
+  "expected_total": 7300,
+  "greedy_total": 7000
+ },
+ {
+  "name": "mixed_20",
+  "rules": [
+   {
+    "id": "g20_r0",
+    "priority": 1,
+    "type": "buy_x_get_y",
+    "buy": {
+     "target": {
+      "sku": "g20_b"
+     },
+     "qty": 1
+    },
+    "get": {
+     "target": {
+      "sku": "g20_b"
+     },
+     "qty": 1,
+     "percent_off": 50
+    },
+    "branches": [
+     "g20"
+    ]
+   },
+   {
+    "id": "g20_r1",
+    "priority": 2,
+    "exclusivity_group": "g20_grp",
+    "type": "bundle",
+    "price": 2500,
+    "items": [
+     {
+      "target": {
+       "sku": "g20_c"
+      },
+      "qty": 1
+     },
+     {
+      "target": {
+       "sku": "g20_b"
+      },
+      "qty": 1
+     }
+    ],
+    "branches": [
+     "g20"
+    ]
+   },
+   {
+    "id": "g20_r2",
+    "priority": 1,
+    "type": "buy_x_get_y",
+    "buy": {
+     "target": {
+      "sku": "g20_c"
+     },
+     "qty": 2
+    },
+    "get": {
+     "target": {
+      "sku": "g20_b"
+     },
+     "qty": 1,
+     "percent_off": 50
+    },
+    "branches": [
+     "g20"
+    ]
+   }
+  ],
+  "cart": {
+   "branch_id": "g20",
+   "lines": [
+    {
+     "sku": "g20_a",
+     "category": "g20_x",
+     "unit_price": 2500,
+     "qty": 3,
+     "line_id": "g20_a"
+    },
+    {
+     "sku": "g20_b",
+     "category": "g20_x",
+     "unit_price": 1500,
+     "qty": 2,
+     "line_id": "g20_b"
+    },
+    {
+     "sku": "g20_c",
+     "category": "g20_y",
+     "unit_price": 500,
+     "qty": 1,
+     "line_id": "g20_c"
+    }
+   ]
+  },
+  "expected_total": 10250,
+  "greedy_total": 10250
+ },
+ {
+  "name": "mixed_21",
+  "rules": [
+   {
+    "id": "g21_r0",
+    "priority": 2,
+    "type": "percent_off",
+    "target": {
+     "sku": "g21_b"
+    },
+    "percent": 40,
+    "branches": [
+     "g21"
+    ]
+   },
+   {
+    "id": "g21_r1",
+    "priority": 0,
+    "type": "percent_off",
+    "target": {
+     "sku": "g21_a"
+    },
+    "percent": 25,
+    "branches": [
+     "g21"
+    ]
+   },
+   {
+    "id": "g21_r2",
+    "priority": 2,
+    "type": "spend_threshold",
+    "min_spend": 3000,
+    "discount": {
+     "amount": 300
+    },
+    "branches": [
+     "g21"
+    ]
+   }
+  ],
+  "cart": {
+   "branch_id": "g21",
+   "lines": [
+    {
+     "sku": "g21_a",
+     "category": "g21_x",
+     "unit_price": 500,
+     "qty": 1,
+     "line_id": "g21_a"
+    },
+    {
+     "sku": "g21_b",
+     "category": "g21_x",
+     "unit_price": 500,
+     "qty": 2,
+     "line_id": "g21_b"
+    }
+   ]
+  },
+  "expected_total": 975,
+  "greedy_total": 975
+ },
+ {
+  "name": "mixed_22",
+  "rules": [
+   {
+    "id": "g22_r0",
+    "priority": 1,
+    "type": "bundle",
+    "price": 1500,
+    "items": [
+     {
+      "target": {
+       "sku": "g22_b"
+      },
+      "qty": 1
+     },
+     {
+      "target": {
+       "sku": "g22_c"
+      },
+      "qty": 1
+     }
+    ],
+    "branches": [
+     "g22"
+    ]
+   },
+   {
+    "id": "g22_r1",
+    "priority": 0,
+    "type": "spend_threshold",
+    "min_spend": 5000,
+    "discount": {
+     "percent": 10
+    },
+    "branches": [
+     "g22"
+    ]
+   },
+   {
+    "id": "g22_r2",
+    "priority": 2,
+    "type": "spend_threshold",
+    "min_spend": 1000,
+    "discount": {
+     "percent": 10
+    },
+    "branches": [
+     "g22"
+    ]
+   }
+  ],
+  "cart": {
+   "branch_id": "g22",
+   "lines": [
+    {
+     "sku": "g22_a",
+     "category": "g22_x",
+     "unit_price": 1500,
+     "qty": 1,
+     "line_id": "g22_a"
+    },
+    {
+     "sku": "g22_b",
+     "category": "g22_x",
+     "unit_price": 1000,
+     "qty": 3,
+     "line_id": "g22_b"
+    },
+    {
+     "sku": "g22_c",
+     "category": "g22_y",
+     "unit_price": 2000,
+     "qty": 2,
+     "line_id": "g22_c"
+    }
+   ]
+  },
+  "expected_total": 4400,
+  "greedy_total": 4455
+ },
+ {
+  "name": "mixed_23",
+  "rules": [
+   {
+    "id": "g23_r0",
+    "priority": 1,
+    "type": "percent_off",
+    "target": {
+     "sku": "g23_a"
+    },
+    "percent": 25,
+    "branches": [
+     "g23"
+    ]
+   },
+   {
+    "id": "g23_r1",
+    "priority": 0,
+    "exclusivity_group": "g23_grp",
+    "type": "spend_threshold",
+    "min_spend": 1000,
+    "discount": {
+     "amount": 300
+    },
+    "branches": [
+     "g23"
+    ]
+   },
+   {
+    "id": "g23_r2",
+    "priority": 1,
+    "type": "fixed_off",
+    "target": {
+     "sku": "g23_b"
+    },
+    "amount": 250,
+    "branches": [
+     "g23"
+    ]
+   },
+   {
+    "id": "g23_r3",
+    "priority": 1,
+    "type": "fixed_off",
+    "target": {
+     "sku": "g23_c"
+    },
+    "amount": 100,
+    "branches": [
+     "g23"
+    ]
+   }
+  ],
+  "cart": {
+   "branch_id": "g23",
+   "lines": [
+    {
+     "sku": "g23_a",
+     "category": "g23_x",
+     "unit_price": 800,
+     "qty": 3,
+     "line_id": "g23_a"
+    },
+    {
+     "sku": "g23_b",
+     "category": "g23_x",
+     "unit_price": 800,
+     "qty": 2,
+     "line_id": "g23_b"
+    }
+   ]
+  },
+  "expected_total": 2600,
+  "greedy_total": 2600
+ },
+ {
+  "name": "mixed_24",
+  "rules": [
+   {
+    "id": "g24_r0",
+    "priority": 2,
+    "type": "bundle",
+    "price": 3500,
+    "items": [
+     {
+      "target": {
+       "sku": "g24_c"
+      },
+      "qty": 1
+     },
+     {
+      "target": {
+       "sku": "g24_a"
+      },
+      "qty": 1
+     }
+    ],
+    "branches": [
+     "g24"
+    ]
+   },
+   {
+    "id": "g24_r1",
+    "priority": 1,
+    "exclusivity_group": "g24_grp",
+    "type": "spend_threshold",
+    "min_spend": 3000,
+    "discount": {
+     "amount": 300
+    },
+    "branches": [
+     "g24"
+    ]
+   }
+  ],
+  "cart": {
+   "branch_id": "g24",
+   "lines": [
+    {
+     "sku": "g24_a",
+     "category": "g24_x",
+     "unit_price": 800,
+     "qty": 3,
+     "line_id": "g24_a"
+    },
+    {
+     "sku": "g24_b",
+     "category": "g24_x",
+     "unit_price": 2000,
+     "qty": 2,
+     "line_id": "g24_b"
+    },
+    {
+     "sku": "g24_c",
+     "category": "g24_y",
+     "unit_price": 2500,
+     "qty": 1,
+     "line_id": "g24_c"
+    }
+   ]
+  },
+  "expected_total": 8600,
+  "greedy_total": 8600
+ },
+ {
+  "name": "mixed_25",
+  "rules": [
+   {
+    "id": "g25_r0",
+    "priority": 2,
+    "exclusivity_group": "g25_grp",
+    "type": "bundle",
+    "price": 1500,
+    "items": [
+     {
+      "target": {
+       "sku": "g25_b"
+      },
+      "qty": 1
+     },
+     {
+      "target": {
+       "sku": "g25_c"
+      },
+      "qty": 1
+     }
+    ],
+    "branches": [
+     "g25"
+    ]
+   },
+   {
+    "id": "g25_r1",
+    "priority": 2,
+    "type": "bundle",
+    "price": 3500,
+    "items": [
+     {
+      "target": {
+       "sku": "g25_c"
+      },
+      "qty": 1
+     },
+     {
+      "target": {
+       "sku": "g25_a"
+      },
+      "qty": 1
+     }
+    ],
+    "branches": [
+     "g25"
+    ]
+   },
+   {
+    "id": "g25_r2",
+    "priority": 2,
+    "type": "bundle",
+    "price": 1500,
+    "items": [
+     {
+      "target": {
+       "sku": "g25_c"
+      },
+      "qty": 1
+     },
+     {
+      "target": {
+       "sku": "g25_a"
+      },
+      "qty": 1
+     }
+    ],
+    "branches": [
+     "g25"
+    ]
+   },
+   {
+    "id": "g25_r3",
+    "priority": 2,
+    "exclusivity_group": "g25_grp",
+    "type": "bundle",
+    "price": 2500,
+    "items": [
+     {
+      "target": {
+       "sku": "g25_c"
+      },
+      "qty": 1
+     },
+     {
+      "target": {
+       "sku": "g25_a"
+      },
+      "qty": 1
+     }
+    ],
+    "branches": [
+     "g25"
+    ]
+   }
+  ],
+  "cart": {
+   "branch_id": "g25",
+   "lines": [
+    {
+     "sku": "g25_a",
+     "category": "g25_x",
+     "unit_price": 500,
+     "qty": 3,
+     "line_id": "g25_a"
+    },
+    {
+     "sku": "g25_b",
+     "category": "g25_x",
+     "unit_price": 500,
+     "qty": 1,
+     "line_id": "g25_b"
+    },
+    {
+     "sku": "g25_c",
+     "category": "g25_y",
+     "unit_price": 800,
+     "qty": 1,
+     "line_id": "g25_c"
+    }
+   ]
+  },
+  "expected_total": 2800,
+  "greedy_total": 2800
+ },
+ {
+  "name": "mixed_26",
+  "rules": [
+   {
+    "id": "g26_r0",
+    "priority": 0,
+    "type": "percent_off",
+    "target": {
+     "sku": "g26_a"
+    },
+    "percent": 10,
+    "branches": [
+     "g26"
+    ]
+   },
+   {
+    "id": "g26_r1",
+    "priority": 1,
+    "type": "buy_x_get_y",
+    "buy": {
+     "target": {
+      "sku": "g26_b"
+     },
+     "qty": 2
+    },
+    "get": {
+     "target": {
+      "sku": "g26_b"
+     },
+     "qty": 1,
+     "percent_off": 100
+    },
+    "branches": [
+     "g26"
+    ]
+   },
+   {
+    "id": "g26_r2",
+    "priority": 2,
+    "exclusivity_group": "g26_grp",
+    "type": "bundle",
+    "price": 2500,
+    "items": [
+     {
+      "target": {
+       "sku": "g26_c"
+      },
+      "qty": 1
+     },
+     {
+      "target": {
+       "sku": "g26_a"
+      },
+      "qty": 1
+     }
+    ],
+    "branches": [
+     "g26"
+    ]
+   },
+   {
+    "id": "g26_r3",
+    "priority": 2,
+    "type": "bundle",
+    "price": 2500,
+    "items": [
+     {
+      "target": {
+       "sku": "g26_c"
+      },
+      "qty": 1
+     },
+     {
+      "target": {
+       "sku": "g26_b"
+      },
+      "qty": 1
+     }
+    ],
+    "branches": [
+     "g26"
+    ]
+   }
+  ],
+  "cart": {
+   "branch_id": "g26",
+   "lines": [
+    {
+     "sku": "g26_a",
+     "category": "g26_x",
+     "unit_price": 800,
+     "qty": 2,
+     "line_id": "g26_a"
+    },
+    {
+     "sku": "g26_b",
+     "category": "g26_x",
+     "unit_price": 800,
+     "qty": 1,
+     "line_id": "g26_b"
+    },
+    {
+     "sku": "g26_c",
+     "category": "g26_y",
+     "unit_price": 1500,
+     "qty": 2,
+     "line_id": "g26_c"
+    }
+   ]
+  },
+  "expected_total": 5240,
+  "greedy_total": 5240
+ },
+ {
+  "name": "mixed_27",
+  "rules": [
+   {
+    "id": "g27_r0",
+    "priority": 1,
+    "type": "fixed_off",
+    "target": {
+     "sku": "g27_a"
+    },
+    "amount": 250,
+    "branches": [
+     "g27"
+    ]
+   },
+   {
+    "id": "g27_r1",
+    "priority": 0,
+    "exclusivity_group": "g27_grp",
+    "type": "buy_x_get_y",
+    "buy": {
+     "target": {
+      "sku": "g27_b"
+     },
+     "qty": 1
+    },
+    "get": {
+     "target": {
+      "sku": "g27_c"
+     },
+     "qty": 1,
+     "percent_off": 50
+    },
+    "branches": [
+     "g27"
+    ]
+   },
+   {
+    "id": "g27_r2",
+    "priority": 2,
+    "exclusivity_group": "g27_grp",
+    "type": "buy_x_get_y",
+    "buy": {
+     "target": {
+      "sku": "g27_a"
+     },
+     "qty": 1
+    },
+    "get": {
+     "target": {
+      "sku": "g27_c"
+     },
+     "qty": 1,
+     "percent_off": 50
+    },
+    "branches": [
+     "g27"
+    ]
+   }
+  ],
+  "cart": {
+   "branch_id": "g27",
+   "lines": [
+    {
+     "sku": "g27_a",
+     "category": "g27_x",
+     "unit_price": 1500,
+     "qty": 3,
+     "line_id": "g27_a"
+    },
+    {
+     "sku": "g27_b",
+     "category": "g27_x",
+     "unit_price": 2500,
+     "qty": 3,
+     "line_id": "g27_b"
+    }
+   ]
+  },
+  "expected_total": 11250,
+  "greedy_total": 11250
+ },
+ {
+  "name": "mixed_28",
+  "rules": [
+   {
+    "id": "g28_r0",
+    "priority": 0,
+    "type": "spend_threshold",
+    "min_spend": 3000,
+    "discount": {
+     "percent": 10
+    },
+    "branches": [
+     "g28"
+    ]
+   },
+   {
+    "id": "g28_r1",
+    "priority": 2,
+    "type": "buy_x_get_y",
+    "buy": {
+     "target": {
+      "sku": "g28_b"
+     },
+     "qty": 2
+    },
+    "get": {
+     "target": {
+      "sku": "g28_b"
+     },
+     "qty": 1,
+     "percent_off": 50
+    },
+    "branches": [
+     "g28"
+    ]
+   },
+   {
+    "id": "g28_r2",
+    "priority": 0,
+    "exclusivity_group": "g28_grp",
+    "type": "buy_x_get_y",
+    "buy": {
+     "target": {
+      "sku": "g28_b"
+     },
+     "qty": 2
+    },
+    "get": {
+     "target": {
+      "sku": "g28_a"
+     },
+     "qty": 1,
+     "percent_off": 100
+    },
+    "branches": [
+     "g28"
+    ]
+   },
+   {
+    "id": "g28_r3",
+    "priority": 1,
+    "exclusivity_group": "g28_grp",
+    "type": "spend_threshold",
+    "min_spend": 3000,
+    "discount": {
+     "percent": 10
+    },
+    "branches": [
+     "g28"
+    ]
+   }
+  ],
+  "cart": {
+   "branch_id": "g28",
+   "lines": [
+    {
+     "sku": "g28_a",
+     "category": "g28_x",
+     "unit_price": 2500,
+     "qty": 1,
+     "line_id": "g28_a"
+    },
+    {
+     "sku": "g28_b",
+     "category": "g28_x",
+     "unit_price": 500,
+     "qty": 2,
+     "line_id": "g28_b"
+    },
+    {
+     "sku": "g28_c",
+     "category": "g28_y",
+     "unit_price": 500,
+     "qty": 1,
+     "line_id": "g28_c"
+    }
+   ]
+  },
+  "expected_total": 3200,
+  "greedy_total": 3240
+ },
+ {
+  "name": "mixed_29",
+  "rules": [
+   {
+    "id": "g29_r0",
+    "priority": 0,
+    "type": "bundle",
+    "price": 3500,
+    "items": [
+     {
+      "target": {
+       "sku": "g29_c"
+      },
+      "qty": 1
+     },
+     {
+      "target": {
+       "sku": "g29_b"
+      },
+      "qty": 1
+     }
+    ],
+    "branches": [
+     "g29"
+    ]
+   },
+   {
+    "id": "g29_r1",
+    "priority": 0,
+    "type": "bundle",
+    "price": 2500,
+    "items": [
+     {
+      "target": {
+       "sku": "g29_a"
+      },
+      "qty": 1
+     },
+     {
+      "target": {
+       "sku": "g29_c"
+      },
+      "qty": 1
+     }
+    ],
+    "branches": [
+     "g29"
+    ]
+   },
+   {
+    "id": "g29_r2",
+    "priority": 0,
+    "type": "percent_off",
+    "target": {
+     "sku": "g29_a"
+    },
+    "percent": 40,
+    "branches": [
+     "g29"
+    ]
+   },
+   {
+    "id": "g29_r3",
+    "priority": 0,
+    "type": "spend_threshold",
+    "min_spend": 1000,
+    "discount": {
+     "amount": 300
+    },
+    "branches": [
+     "g29"
+    ]
+   }
+  ],
+  "cart": {
+   "branch_id": "g29",
+   "lines": [
+    {
+     "sku": "g29_a",
+     "category": "g29_x",
+     "unit_price": 1500,
+     "qty": 2,
+     "line_id": "g29_a"
+    },
+    {
+     "sku": "g29_b",
+     "category": "g29_x",
+     "unit_price": 2500,
+     "qty": 3,
+     "line_id": "g29_b"
+    }
+   ]
+  },
+  "expected_total": 9000,
+  "greedy_total": 9000
+ },
+ {
+  "name": "mixed_30",
+  "rules": [
+   {
+    "id": "g30_r0",
+    "priority": 1,
+    "type": "buy_x_get_y",
+    "buy": {
+     "target": {
+      "sku": "g30_b"
+     },
+     "qty": 2
+    },
+    "get": {
+     "target": {
+      "sku": "g30_a"
+     },
+     "qty": 1,
+     "percent_off": 100
+    },
+    "branches": [
+     "g30"
+    ]
+   },
+   {
+    "id": "g30_r1",
+    "priority": 1,
+    "type": "buy_x_get_y",
+    "buy": {
+     "target": {
+      "sku": "g30_c"
+     },
+     "qty": 2
+    },
+    "get": {
+     "target": {
+      "sku": "g30_b"
+     },
+     "qty": 1,
+     "percent_off": 50
+    },
+    "branches": [
+     "g30"
+    ]
+   }
+  ],
+  "cart": {
+   "branch_id": "g30",
+   "lines": [
+    {
+     "sku": "g30_a",
+     "category": "g30_x",
+     "unit_price": 500,
+     "qty": 1,
+     "line_id": "g30_a"
+    },
+    {
+     "sku": "g30_b",
+     "category": "g30_x",
+     "unit_price": 1000,
+     "qty": 1,
+     "line_id": "g30_b"
+    },
+    {
+     "sku": "g30_c",
+     "category": "g30_y",
+     "unit_price": 2500,
+     "qty": 3,
+     "line_id": "g30_c"
+    }
+   ]
+  },
+  "expected_total": 8500,
+  "greedy_total": 8500
+ },
+ {
+  "name": "mixed_31",
+  "rules": [
+   {
+    "id": "g31_r0",
+    "priority": 2,
+    "type": "bundle",
+    "price": 1500,
+    "items": [
+     {
+      "target": {
+       "sku": "g31_c"
+      },
+      "qty": 1
+     },
+     {
+      "target": {
+       "sku": "g31_b"
+      },
+      "qty": 1
+     }
+    ],
+    "branches": [
+     "g31"
+    ]
+   },
+   {
+    "id": "g31_r1",
+    "priority": 0,
+    "exclusivity_group": "g31_grp",
+    "type": "fixed_off",
+    "target": {
+     "sku": "g31_a"
+    },
+    "amount": 250,
+    "branches": [
+     "g31"
+    ]
+   },
+   {
+    "id": "g31_r2",
+    "priority": 0,
+    "type": "percent_off",
+    "target": {
+     "sku": "g31_a"
+    },
+    "percent": 20,
+    "branches": [
+     "g31"
+    ]
+   },
+   {
+    "id": "g31_r3",
+    "priority": 1,
+    "type": "bundle",
+    "price": 1500,
+    "items": [
+     {
+      "target": {
+       "sku": "g31_a"
+      },
+      "qty": 1
+     },
+     {
+      "target": {
+       "sku": "g31_b"
+      },
+      "qty": 1
+     }
+    ],
+    "branches": [
+     "g31"
+    ]
+   }
+  ],
+  "cart": {
+   "branch_id": "g31",
+   "lines": [
+    {
+     "sku": "g31_a",
+     "category": "g31_x",
+     "unit_price": 800,
+     "qty": 3,
+     "line_id": "g31_a"
+    },
+    {
+     "sku": "g31_b",
+     "category": "g31_x",
+     "unit_price": 500,
+     "qty": 1,
+     "line_id": "g31_b"
+    },
+    {
+     "sku": "g31_c",
+     "category": "g31_y",
+     "unit_price": 2500,
+     "qty": 1,
+     "line_id": "g31_c"
+    }
+   ]
+  },
+  "expected_total": 3150,
+  "greedy_total": 3150
+ },
+ {
+  "name": "mixed_32",
+  "rules": [
+   {
+    "id": "g32_r0",
+    "priority": 2,
+    "type": "buy_x_get_y",
+    "buy": {
+     "target": {
+      "sku": "g32_b"
+     },
+     "qty": 2
+    },
+    "get": {
+     "target": {
+      "sku": "g32_b"
+     },
+     "qty": 1,
+     "percent_off": 100
+    },
+    "branches": [
+     "g32"
+    ]
+   },
+   {
+    "id": "g32_r1",
+    "priority": 2,
+    "type": "bundle",
+    "price": 2500,
+    "items": [
+     {
+      "target": {
+       "sku": "g32_c"
+      },
+      "qty": 1
+     },
+     {
+      "target": {
+       "sku": "g32_b"
+      },
+      "qty": 1
+     }
+    ],
+    "branches": [
+     "g32"
+    ]
+   },
+   {
+    "id": "g32_r2",
+    "priority": 0,
+    "exclusivity_group": "g32_grp",
+    "type": "spend_threshold",
+    "min_spend": 1000,
+    "discount": {
+     "percent": 10
+    },
+    "branches": [
+     "g32"
+    ]
+   },
+   {
+    "id": "g32_r3",
+    "priority": 0,
+    "type": "percent_off",
+    "target": {
+     "sku": "g32_b"
+    },
+    "percent": 20,
+    "branches": [
+     "g32"
+    ]
+   }
+  ],
+  "cart": {
+   "branch_id": "g32",
+   "lines": [
+    {
+     "sku": "g32_a",
+     "category": "g32_x",
+     "unit_price": 2500,
+     "qty": 3,
+     "line_id": "g32_a"
+    },
+    {
+     "sku": "g32_b",
+     "category": "g32_x",
+     "unit_price": 1500,
+     "qty": 2,
+     "line_id": "g32_b"
+    }
+   ]
+  },
+  "expected_total": 8910,
+  "greedy_total": 8910
+ },
+ {
+  "name": "mixed_33",
+  "rules": [
+   {
+    "id": "g33_r0",
+    "priority": 2,
+    "exclusivity_group": "g33_grp",
+    "type": "buy_x_get_y",
+    "buy": {
+     "target": {
+      "sku": "g33_c"
+     },
+     "qty": 2
+    },
+    "get": {
+     "target": {
+      "sku": "g33_a"
+     },
+     "qty": 1,
+     "percent_off": 100
+    },
+    "branches": [
+     "g33"
+    ]
+   },
+   {
+    "id": "g33_r1",
+    "priority": 2,
+    "exclusivity_group": "g33_grp",
+    "type": "bundle",
+    "price": 3500,
+    "items": [
+     {
+      "target": {
+       "sku": "g33_b"
+      },
+      "qty": 1
+     },
+     {
+      "target": {
+       "sku": "g33_a"
+      },
+      "qty": 1
+     }
+    ],
+    "branches": [
+     "g33"
+    ]
+   }
+  ],
+  "cart": {
+   "branch_id": "g33",
+   "lines": [
+    {
+     "sku": "g33_a",
+     "category": "g33_x",
+     "unit_price": 2500,
+     "qty": 2,
+     "line_id": "g33_a"
+    },
+    {
+     "sku": "g33_b",
+     "category": "g33_x",
+     "unit_price": 2000,
+     "qty": 2,
+     "line_id": "g33_b"
+    },
+    {
+     "sku": "g33_c",
+     "category": "g33_y",
+     "unit_price": 2500,
+     "qty": 1,
+     "line_id": "g33_c"
+    }
+   ]
+  },
+  "expected_total": 9500,
+  "greedy_total": 9500
+ },
+ {
+  "name": "mixed_34",
+  "rules": [
+   {
+    "id": "g34_r0",
+    "priority": 1,
+    "exclusivity_group": "g34_grp",
+    "type": "spend_threshold",
+    "min_spend": 1000,
+    "discount": {
+     "amount": 300
+    },
+    "branches": [
+     "g34"
+    ]
+   },
+   {
+    "id": "g34_r1",
+    "priority": 0,
+    "type": "buy_x_get_y",
+    "buy": {
+     "target": {
+      "sku": "g34_a"
+     },
+     "qty": 1
+    },
+    "get": {
+     "target": {
+      "sku": "g34_c"
+     },
+     "qty": 1,
+     "percent_off": 50
+    },
+    "branches": [
+     "g34"
+    ]
+   },
+   {
+    "id": "g34_r2",
+    "priority": 2,
+    "exclusivity_group": "g34_grp",
+    "type": "bundle",
+    "price": 1500,
+    "items": [
+     {
+      "target": {
+       "sku": "g34_a"
+      },
+      "qty": 1
+     },
+     {
+      "target": {
+       "sku": "g34_b"
+      },
+      "qty": 1
+     }
+    ],
+    "branches": [
+     "g34"
+    ]
+   }
+  ],
+  "cart": {
+   "branch_id": "g34",
+   "lines": [
+    {
+     "sku": "g34_a",
+     "category": "g34_x",
+     "unit_price": 2000,
+     "qty": 1,
+     "line_id": "g34_a"
+    },
+    {
+     "sku": "g34_b",
+     "category": "g34_x",
+     "unit_price": 1000,
+     "qty": 2,
+     "line_id": "g34_b"
+    },
+    {
+     "sku": "g34_c",
+     "category": "g34_y",
+     "unit_price": 1000,
+     "qty": 1,
+     "line_id": "g34_c"
+    }
+   ]
+  },
+  "expected_total": 3500,
+  "greedy_total": 3200
+ },
+ {
+  "name": "mixed_35",
+  "rules": [
+   {
+    "id": "g35_r0",
+    "priority": 0,
+    "type": "buy_x_get_y",
+    "buy": {
+     "target": {
+      "sku": "g35_a"
+     },
+     "qty": 1
+    },
+    "get": {
+     "target": {
+      "sku": "g35_c"
+     },
+     "qty": 1,
+     "percent_off": 50
+    },
+    "branches": [
+     "g35"
+    ]
+   },
+   {
+    "id": "g35_r1",
+    "priority": 0,
+    "type": "fixed_off",
+    "target": {
+     "sku": "g35_a"
+    },
+    "amount": 250,
+    "branches": [
+     "g35"
+    ]
+   },
+   {
+    "id": "g35_r2",
+    "priority": 2,
+    "type": "buy_x_get_y",
+    "buy": {
+     "target": {
+      "sku": "g35_b"
+     },
+     "qty": 2
+    },
+    "get": {
+     "target": {
+      "sku": "g35_b"
+     },
+     "qty": 1,
+     "percent_off": 100
+    },
+    "branches": [
+     "g35"
+    ]
+   },
+   {
+    "id": "g35_r3",
+    "priority": 1,
+    "type": "bundle",
+    "price": 3500,
+    "items": [
+     {
+      "target": {
+       "sku": "g35_a"
+      },
+      "qty": 1
+     },
+     {
+      "target": {
+       "sku": "g35_c"
+      },
+      "qty": 1
+     }
+    ],
+    "branches": [
+     "g35"
+    ]
+   }
+  ],
+  "cart": {
+   "branch_id": "g35",
+   "lines": [
+    {
+     "sku": "g35_a",
+     "category": "g35_x",
+     "unit_price": 1500,
+     "qty": 1,
+     "line_id": "g35_a"
+    },
+    {
+     "sku": "g35_b",
+     "category": "g35_x",
+     "unit_price": 800,
+     "qty": 3,
+     "line_id": "g35_b"
+    }
+   ]
+  },
+  "expected_total": 2850,
+  "greedy_total": 2850
+ },
+ {
+  "name": "mixed_36",
+  "rules": [
+   {
+    "id": "g36_r0",
+    "priority": 0,
+    "type": "percent_off",
+    "target": {
+     "sku": "g36_b"
+    },
+    "percent": 50,
+    "branches": [
+     "g36"
+    ]
+   },
+   {
+    "id": "g36_r1",
+    "priority": 0,
+    "type": "percent_off",
+    "target": {
+     "sku": "g36_b"
+    },
+    "percent": 25,
+    "branches": [
+     "g36"
+    ]
+   }
+  ],
+  "cart": {
+   "branch_id": "g36",
+   "lines": [
+    {
+     "sku": "g36_a",
+     "category": "g36_x",
+     "unit_price": 1000,
+     "qty": 1,
+     "line_id": "g36_a"
+    },
+    {
+     "sku": "g36_b",
+     "category": "g36_x",
+     "unit_price": 1000,
+     "qty": 3,
+     "line_id": "g36_b"
+    },
+    {
+     "sku": "g36_c",
+     "category": "g36_y",
+     "unit_price": 2000,
+     "qty": 2,
+     "line_id": "g36_c"
+    }
+   ]
+  },
+  "expected_total": 6500,
+  "greedy_total": 6500
+ },
+ {
+  "name": "mixed_37",
+  "rules": [
+   {
+    "id": "g37_r0",
+    "priority": 2,
+    "type": "spend_threshold",
+    "min_spend": 1000,
+    "discount": {
+     "percent": 10
+    },
+    "branches": [
+     "g37"
+    ]
+   },
+   {
+    "id": "g37_r1",
+    "priority": 0,
+    "type": "fixed_off",
+    "target": {
+     "sku": "g37_a"
+    },
+    "amount": 250,
+    "branches": [
+     "g37"
+    ]
+   },
+   {
+    "id": "g37_r2",
+    "priority": 1,
+    "exclusivity_group": "g37_grp",
+    "type": "fixed_off",
+    "target": {
+     "sku": "g37_c"
+    },
+    "amount": 500,
+    "branches": [
+     "g37"
+    ]
+   }
+  ],
+  "cart": {
+   "branch_id": "g37",
+   "lines": [
+    {
+     "sku": "g37_a",
+     "category": "g37_x",
+     "unit_price": 2000,
+     "qty": 3,
+     "line_id": "g37_a"
+    },
+    {
+     "sku": "g37_b",
+     "category": "g37_x",
+     "unit_price": 2000,
+     "qty": 2,
+     "line_id": "g37_b"
+    },
+    {
+     "sku": "g37_c",
+     "category": "g37_y",
+     "unit_price": 1000,
+     "qty": 1,
+     "line_id": "g37_c"
+    }
+   ]
+  },
+  "expected_total": 8775,
+  "greedy_total": 8775
+ },
+ {
+  "name": "mixed_38",
+  "rules": [
+   {
+    "id": "g38_r0",
+    "priority": 0,
+    "type": "fixed_off",
+    "target": {
+     "sku": "g38_a"
+    },
+    "amount": 250,
+    "branches": [
+     "g38"
+    ]
+   },
+   {
+    "id": "g38_r1",
+    "priority": 0,
+    "exclusivity_group": "g38_grp",
+    "type": "bundle",
+    "price": 1500,
+    "items": [
+     {
+      "target": {
+       "sku": "g38_c"
+      },
+      "qty": 1
+     },
+     {
+      "target": {
+       "sku": "g38_a"
+      },
+      "qty": 1
+     }
+    ],
+    "branches": [
+     "g38"
+    ]
+   },
+   {
+    "id": "g38_r2",
+    "priority": 0,
+    "type": "bundle",
+    "price": 2500,
+    "items": [
+     {
+      "target": {
+       "sku": "g38_a"
+      },
+      "qty": 1
+     },
+     {
+      "target": {
+       "sku": "g38_c"
+      },
+      "qty": 1
+     }
+    ],
+    "branches": [
+     "g38"
+    ]
+   },
+   {
+    "id": "g38_r3",
+    "priority": 1,
+    "type": "buy_x_get_y",
+    "buy": {
+     "target": {
+      "sku": "g38_b"
+     },
+     "qty": 2
+    },
+    "get": {
+     "target": {
+      "sku": "g38_a"
+     },
+     "qty": 1,
+     "percent_off": 100
+    },
+    "branches": [
+     "g38"
+    ]
+   }
+  ],
+  "cart": {
+   "branch_id": "g38",
+   "lines": [
+    {
+     "sku": "g38_a",
+     "category": "g38_x",
+     "unit_price": 500,
+     "qty": 2,
+     "line_id": "g38_a"
+    },
+    {
+     "sku": "g38_b",
+     "category": "g38_x",
+     "unit_price": 500,
+     "qty": 3,
+     "line_id": "g38_b"
+    }
+   ]
+  },
+  "expected_total": 1750,
+  "greedy_total": 1750
+ },
+ {
+  "name": "mixed_39",
+  "rules": [
+   {
+    "id": "g39_r0",
+    "priority": 1,
+    "type": "buy_x_get_y",
+    "buy": {
+     "target": {
+      "sku": "g39_c"
+     },
+     "qty": 2
+    },
+    "get": {
+     "target": {
+      "sku": "g39_b"
+     },
+     "qty": 1,
+     "percent_off": 100
+    },
+    "branches": [
+     "g39"
+    ]
+   },
+   {
+    "id": "g39_r1",
+    "priority": 0,
+    "exclusivity_group": "g39_grp",
+    "type": "buy_x_get_y",
+    "buy": {
+     "target": {
+      "sku": "g39_b"
+     },
+     "qty": 2
+    },
+    "get": {
+     "target": {
+      "sku": "g39_a"
+     },
+     "qty": 1,
+     "percent_off": 50
+    },
+    "branches": [
+     "g39"
+    ]
+   },
+   {
+    "id": "g39_r2",
+    "priority": 1,
+    "exclusivity_group": "g39_grp",
+    "type": "buy_x_get_y",
+    "buy": {
+     "target": {
+      "sku": "g39_b"
+     },
+     "qty": 2
+    },
+    "get": {
+     "target": {
+      "sku": "g39_a"
+     },
+     "qty": 1,
+     "percent_off": 100
+    },
+    "branches": [
+     "g39"
+    ]
+   }
+  ],
+  "cart": {
+   "branch_id": "g39",
+   "lines": [
+    {
+     "sku": "g39_a",
+     "category": "g39_x",
+     "unit_price": 1500,
+     "qty": 2,
+     "line_id": "g39_a"
+    },
+    {
+     "sku": "g39_b",
+     "category": "g39_x",
+     "unit_price": 2500,
+     "qty": 1,
+     "line_id": "g39_b"
+    },
+    {
+     "sku": "g39_c",
+     "category": "g39_y",
+     "unit_price": 2500,
+     "qty": 3,
+     "line_id": "g39_c"
+    }
+   ]
+  },
+  "expected_total": 10500,
+  "greedy_total": 10500
+ }
+]
